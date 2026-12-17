@@ -1,0 +1,225 @@
+{% extends "academy/base.html" %}
+{% block title %}IT Academy — Новогодние направления{% endblock %}
+{% block main_class %}w-100{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ny-hero {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 18% 20%, rgba(245, 183, 39, 0.22), transparent 35%),
+            radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.28), transparent 40%),
+            linear-gradient(135deg, #07261d 0%, #0f4c3a 52%, #6e161d 100%);
+        color: #fff;
+        padding: 4.5rem 0 4.2rem;
+        border-bottom: 4px solid #f5b727;
+    }
+
+    .garland {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        margin-bottom: 1.5rem;
+        opacity: 0.95;
+    }
+
+    .bulb {
+        width: 12px;
+        height: 16px;
+        border-radius: 50% 50% 45% 45%;
+        animation: glow 2s infinite alternate;
+    }
+
+    .bulb:nth-child(4n+1) { background: #fde047; box-shadow: 0 0 12px #fde047; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #f87171; box-shadow: 0 0 12px #f87171; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #4ade80; box-shadow: 0 0 12px #4ade80; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.2s; }
+
+    @keyframes glow {
+        from { opacity: 0.55; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1.12); }
+    }
+
+    .snow-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+            radial-gradient(3.5px 3.5px at 12% 18%, rgba(255,255,255,0.85) 50%, transparent 50%),
+            radial-gradient(2.5px 2.5px at 28% 58%, rgba(255,255,255,0.7) 50%, transparent 50%),
+            radial-gradient(4.5px 4.5px at 48% 12%, rgba(255,255,255,0.8) 50%, transparent 50%),
+            radial-gradient(3px 3px at 68% 42%, rgba(255,255,255,0.75) 50%, transparent 50%),
+            radial-gradient(4px 4px at 84% 24%, rgba(255,255,255,0.9) 50%, transparent 50%),
+            radial-gradient(2.5px 2.5px at 93% 68%, rgba(255,255,255,0.65) 50%, transparent 50%);
+        background-size: 260px 260px;
+        animation: snow-fall 11s linear infinite;
+    }
+
+    @keyframes snow-fall {
+        from { background-position: 0 0; }
+        to { background-position: 35px 260px; }
+    }
+
+    .ny-pill {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(245, 183, 39, 0.55);
+        color: #fef08a;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .course-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .course-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 20px 35px -15px rgba(15, 76, 58, 0.22);
+        border-color: rgba(245, 183, 39, 0.8);
+    }
+
+    .course-banner {
+        background: linear-gradient(125deg, #0f4c3a 0%, #176b52 60%, #8c1d24 100%);
+        padding: 1.4rem 1.5rem;
+        color: #fff;
+        position: relative;
+    }
+
+    .course-banner::after {
+        content: "❄️";
+        position: absolute;
+        right: 18px;
+        top: 14px;
+        font-size: 1.4rem;
+        opacity: 0.65;
+    }
+
+    .duration-chip {
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 600;
+        font-size: 0.82rem;
+        padding: 5px 12px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-course {
+        background: linear-gradient(135deg, #0f4c3a, #197258);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px 16px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-course:hover {
+        background: linear-gradient(135deg, #991b1b, #b91c1c);
+        color: #fff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="ny-hero text-center">
+    <div class="snow-layer"></div>
+    <div class="container position-relative">
+        <div class="garland" aria-hidden="true">
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+            <span class="bulb"></span>
+        </div>
+
+        <span class="ny-pill mb-3">🎅 Новогодний набор · IT Academy</span>
+        <h1 class="display-5 fw-extrabold mt-2 mb-3" style="font-weight: 800; letter-spacing: -0.02em;">
+            🎄 Наши учебные направления
+        </h1>
+        <p class="lead mx-auto mb-0" style="max-width: 610px; color: rgba(255,255,255,0.82);">
+            Выберите направление, чтобы посмотреть список студентов курса. Изменять данные разрешено только администратору.
+        </p>
+
+        {% if user.is_staff %}
+            <div class="mt-4 d-flex justify-content-center gap-2 flex-wrap">
+                <a href="{% url 'course_create' %}" class="btn btn-warning fw-semibold px-4 py-2 rounded-3 text-dark">
+                    + Добавить курс
+                </a>
+                <a href="{% url 'student_create' %}" class="btn btn-light fw-semibold px-4 py-2 rounded-3 text-dark">
+                    + Добавить студента
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="h4 fw-bold mb-0">🎁 Направления обучения</h2>
+            <small class="text-muted">Нажмите на курс, чтобы открыть список студентов</small>
+        </div>
+        <span class="badge rounded-pill text-bg-light border px-3 py-2 text-secondary">
+            Курсов: {{ courses|length }}
+        </span>
+    </div>
+
+    <div class="row g-4">
+        {% for course in courses %}
+            <div class="col-md-6 col-lg-4">
+                <div class="course-card h-100 d-flex flex-column">
+                    <div class="course-banner">
+                        <h4 class="mb-0 fw-bold pe-4">🎁 {{ course.title }}</h4>
+                    </div>
+
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <p class="text-secondary flex-grow-1 mb-4">{{ course.description }}</p>
+
+                        <div class="mb-4">
+                            <span class="duration-chip">⏳ {{ course.duration }} мес.</span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'course_detail' course.slug %}" class="btn btn-course flex-grow-1 text-center">
+                                Студенты курса →
+                            </a>
+                            {% if user.is_staff %}
+                                <a href="{% url 'course_edit' course.slug %}" class="btn btn-outline-secondary rounded-3 px-3" title="Редактировать курс">
+                                    ✏️
+                                </a>
+                                <a href="{% url 'course_delete' course.slug %}" class="btn btn-outline-danger rounded-3 px-3" title="Удалить курс">
+                                    🗑️
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="soft-card p-5 text-center">
+                    <div class="fs-1 mb-2">🎄</div>
+                    <h5 class="fw-bold">Направлений пока нет</h5>
+                    <p class="text-muted mb-3">Добавьте первое направление, чтобы начать вести список студентов.</p>
+                    {% if user.is_staff %}
+                        <a href="{% url 'course_create' %}" class="btn btn-warning fw-semibold px-4">+ Добавить курс</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

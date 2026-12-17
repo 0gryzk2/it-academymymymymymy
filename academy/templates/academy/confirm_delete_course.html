@@ -1,0 +1,22 @@
+{% extends "academy/base.html" %}
+{% block title %}Удаление курса — IT Academy{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="soft-card p-4 p-md-5 text-center" style="border-top: 4px solid #dc2626;">
+            <div class="fs-1 mb-2">🗑️</div>
+            <h4 class="fw-bold text-danger mb-2">Удалить курс?</h4>
+            <p class="text-secondary mb-4">
+                Вы уверены, что хотите удалить курс <strong>{{ course.title }}</strong>?
+                Все привязанные к нему студенты тоже будут удалены.
+            </p>
+            <form method="post" class="d-flex justify-content-center gap-2">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger rounded-3 px-4 fw-semibold">Да, удалить</button>
+                <a href="{% url 'course_detail' course.slug %}" class="btn btn-outline-secondary rounded-3 px-4">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

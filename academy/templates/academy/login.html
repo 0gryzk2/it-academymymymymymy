@@ -1,0 +1,46 @@
+{% extends "academy/base.html" %}
+{% block title %}Вход — IT Academy{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-box p {
+        margin-bottom: 1.1rem;
+    }
+    .login-box label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+    }
+    .login-box input {
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+    }
+    .login-box input:focus {
+        outline: none;
+        border-color: #0f4c3a;
+        box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.15);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="soft-card p-4 p-md-5 login-box" style="border-top: 4px solid #f5b727;">
+            <div class="text-center mb-4">
+                <div class="fs-2 mb-1">🔐</div>
+                <h4 class="fw-bold mb-1">Вход в аккаунт</h4>
+                <small class="text-muted">Доступ к редактированию — только для админа</small>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-course w-100 mt-2">Войти</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

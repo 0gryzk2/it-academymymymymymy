@@ -1,0 +1,57 @@
+{% extends "academy/base.html" %}
+{% block title %}{{ title }} — IT Academy{% endblock %}
+
+{% block extra_css %}
+<style>
+    .styled-form p {
+        margin-bottom: 1.1rem;
+    }
+    .styled-form label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+        color: #1e293b;
+    }
+    .styled-form input,
+    .styled-form select,
+    .styled-form textarea {
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background-color: #fff;
+        font-size: 0.95rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .styled-form input:focus,
+    .styled-form select:focus,
+    .styled-form textarea:focus {
+        outline: none;
+        border-color: #0f4c3a;
+        box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.15);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="soft-card overflow-hidden">
+            <div class="px-4 py-3 text-white" style="background: linear-gradient(120deg, #0f4c3a, #8c1d24);">
+                <h5 class="mb-0 fw-bold">✨ {{ title }}</h5>
+            </div>
+            <div class="p-4 p-md-5 styled-form">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success rounded-3 px-4 fw-semibold">Сохранить</button>
+                        <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-3 px-4">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
